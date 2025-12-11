@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Processing Fee Payment | Faida Funds</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: rgba(30, 87, 153, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .popup-container {
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            width: 100%;
+            max-width: 500px;
+            overflow: hidden;
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        /* Header */
+        .popup-header {
+            background: linear-gradient(135deg, #1e5799 0%, #207cca 100%);
+            color: white;
+            padding: 25px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .popup-header::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: #ff6b00;
+            border-radius: 2px;
+        }
+        
+        .popup-header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .popup-header h1 i {
+            color: #ff6b00;
+        }
+        
+        .popup-header p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+        
+        /* Body */
+        .popup-body {
+            padding: 30px;
+        }
+        
+        /* Amount Info */
+        .amount-info {
+            background-color: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-left: 4px solid #ff6b00;
+        }
+        
+        .amount-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed #ddd;
+        }
+        
+        .amount-row:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .amount-label {
+            color: #555;
+            font-weight: 500;
+        }
+        
+        .amount-value {
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .total-amount {
+            font-size: 1.3rem;
+            color: #1e5799;
+            font-weight: 700;
+        }
+        
+        /* M-Pesa Details */
+        .mpesa-details {
+            background-color: #f0f9f0;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border: 1px solid #d4edda;
+        }
+        
+        .mpesa-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            color: #27ae60;
+        }
+        
+        .mpesa-header i {
+            font-size: 1.5rem;
+        }
+        
+        .mpesa-header h3 {
+            font-size: 1.3rem;
+        }
+        
+        .till-number {
+            background-color: white;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            margin: 15px 0;
+            border: 2px dashed #27ae60;
+        }
+        
+        .till-label {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+        
+        .till-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1e5799;
+            letter-spacing: 3px;
+        }
+        
+        .till-name {
+            color: #333;
+            font-weight: 600;
+            margin-top: 5px;
+        }
+        
+        /* Instructions */
+        .instructions {
+            background-color: #fff9e6;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border: 1px solid #ffeaa7;
+        }
+        
+        .instructions-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            color: #e67e22;
+        }
+        
+        .instructions-header i {
+            font-size: 1.5rem;
+        }
+        
+        .instructions-header h3 {
+            font-size: 1.3rem;
+        }
+        
+        .steps {
+            list-style-type: none;
+            counter-reset: step-counter;
+        }
+        
+        .step {
+            position: relative;
+            padding-left: 40px;
+            margin-bottom: 20px;
+            color: #555;
+        }
+        
+        .step:last-child {
+            margin-bottom: 0;
+        }
+        
+        .step::before {
+            counter-increment: step-counter;
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 28px;
+            height: 28px;
+            background-color: #1e5799;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+        
+        .step strong {
+            color: #333;
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        /* Important Notes */
+        .important-notes {
+            background-color: #ffeaea;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .notes-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            color: #e63946;
+        }
+        
+        .notes-header i {
+            font-size: 1.5rem;
+        }
+        
+        .notes-header h3 {
+            font-size: 1.3rem;
+        }
+        
+        .note-item {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+            color: #666;
+        }
+        
+        .note-item i {
+            color: #e63946;
+            margin-top: 3px;
+            flex-shrink: 0;
+        }
+        
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .btn {
+            flex: 1;
+            padding: 16px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .btn-primary {
+            background-color: #ff6b00;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 107, 0, 0.3);
+        }
+        
+        .btn-primary:hover {
+            background-color: #ff8500;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 107, 0, 0.4);
+        }
+        
+        .btn-secondary {
+            background-color: #f8f9fa;
+            color: #555;
+            border: 1px solid #ddd;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #e9ecef;
+        }
+        
+        /* Footer */
+        .popup-footer {
+            background-color: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            border-top: 1px solid #eee;
+            color: #777;
+            font-size: 0.9rem;
+        }
+        
+        .popup-footer a {
+            color: #1e5799;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .popup-footer a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Timer */
+        .timer-container {
+            text-align: center;
+            margin: 20px 0;
+            padding: 15px;
+            background-color: #fff3cd;
+            border-radius: 10px;
+            border: 1px solid #ffeaa7;
+        }
+        
+        .timer-label {
+            color: #856404;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+        
+        .timer {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #e63946;
+            font-family: 'Courier New', monospace;
+        }
+        
+        /* Animations */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        /* Responsive */
+        @media (max-width: 576px) {
+            body{
+                padding: 6px;
+            }
+            .popup-container {
+                border-radius: 15px;
+            }
+
+            .popup-header {
+                padding: 10px;
+            }
+            
+            .popup-header h1 {
+                font-size: 1.5rem;
+            }
+            
+            .popup-body {
+                padding: 10px;
+            }
+            
+            .till-value {
+                font-size: 1.7rem;
+                letter-spacing: 2px;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+        
+        /* Copy button */
+        .copy-btn {
+            background-color: #1e5799;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 8px 15px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            margin-top: 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: background-color 0.3s;
+        }
+        
+        .copy-btn:hover {
+            background-color: #16447e;
+        }
+        
+        .copy-success {
+            color: #27ae60;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="popup-container">
+        <div class="popup-header">
+            <h1><i class="fas fa-money-check-alt"></i> Processing Fee Payment</h1>
+            <p>Complete payment to process your loan application</p>
+        </div>
+        
+        <div class="popup-body">
+            <!-- Amount Information -->
+            <div class="amount-info">
+                <div class="amount-row">
+                    <span class="amount-label">Loan Amount Applied:</span>
+                    <span class="amount-value" id="loanAmount">Ksh. 15,000</span>
+                </div>
+                <div class="amount-row">
+                    <span class="amount-label">Processing Fee (3%):</span>
+                    <span class="amount-value" id="processingFee">Ksh. 450</span>
+                </div>
+                <div class="amount-row">
+                    <span class="amount-label">Transaction Fee:</span>
+                    <span class="amount-value">Ksh. 30</span>
+                </div>
+                <div class="amount-row total-amount">
+                    <span>Total to Pay:</span>
+                    <span id="totalAmount">Ksh. 480</span>
+                </div>
+            </div>
+            
+            <!-- Timer -->
+            <div class="timer-container">
+                <div class="timer-label">Complete payment within:</div>
+                <div class="timer" id="countdownTimer">15:00</div>
+                <div class="timer-label">After this time, you'll need to restart the application</div>
+            </div>
+            
+            <!-- M-Pesa Details -->
+            <div class="mpesa-details">
+                <div class="mpesa-header">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h3>Pay via M-Pesa</h3>
+                </div>
+                <p>Use the following Till details to complete your payment:</p>
+                
+                <div class="till-number">
+                    <div class="till-label">Till Number:</div>
+                    <div class="till-value pulse">5353441</div>
+                    <div class="till-name">Expert dimensions visions</div>
+                    <button class="copy-btn" id="copyTillBtn">
+                        <i class="far fa-copy"></i> Copy Till Number
+                    </button>
+                    <div class="copy-success" id="copySuccess">Copied to clipboard!</div>
+                </div>
+                
+                <div class="till-number" style="display: none;">
+                    <div class="till-label">Account Number:</div>
+                    <div class="till-value" id="accountNumber">APPL12345</div>
+                    <div class="till-name">Your Application ID</div>
+                    <button class="copy-btn" id="copyAccountBtn">
+                        <i class="far fa-copy"></i> Copy Account Number
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Payment Instructions -->
+            <div class="instructions">
+                <div class="instructions-header">
+                    <i class="fas fa-list-ol"></i>
+                    <h3>How to Pay</h3>
+                </div>
+                <ol class="steps">
+                    <li class="step">
+                        <strong>Go to M-Pesa on your phone</strong>
+                        Select "Lipa Na M-Pesa" then "Buy Goods"
+                    </li>
+                    <li class="step">
+                        <strong>Enter Till Number</strong>
+                        Enter <strong>5353441</strong> as the Till Number
+                    </li>
+                    <li class="step" style="display: none;">
+                        <strong>Enter Account Number</strong>
+                        Enter <strong id="accountDisplay">APPL12345</strong> as the Account Number
+                    </li>
+                    <li class="step">
+                        <strong>Enter Amount</strong>
+                        Enter <strong id="paymentAmount">Ksh. 480</strong> as the amount
+                    </li>
+                    <li class="step">
+                        <strong>Enter your M-Pesa PIN</strong>
+                        Complete the transaction
+                    </li>
+                    <li class="step">
+                        <strong>Wait for confirmation</strong>
+                        You'll receive an SMS confirmation from M-Pesa and Faida Funds
+                    </li>
+                </ol>
+            </div>
+            
+            <!-- Important Notes -->
+            <div class="important-notes" style="display: none;">
+                <div class="notes-header">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <h3>Important Notes</h3>
+                </div>
+                <div class="note-item">
+                    <i class="fas fa-circle"></i>
+                    <span>Processing fee is non-refundable but will be deducted from your loan if approved.</span>
+                </div>
+                <div class="note-item">
+                    <i class="fas fa-circle"></i>
+                    <span>Use the exact Account Number provided above. Do not modify it.</span>
+                </div>
+                <div class="note-item">
+                    <i class="fas fa-circle"></i>
+                    <span>Payment must be made from the same phone number used in your application.</span>
+                </div>
+                <div class="note-item">
+                    <i class="fas fa-circle"></i>
+                    <span>Loan processing begins immediately after payment confirmation.</span>
+                </div>
+                <div class="note-item">
+                    <i class="fas fa-circle"></i>
+                    <span>If you don't receive confirmation within 10 minutes, contact customer support.</span>
+                </div>
+            </div>
+            
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button class="btn btn-primary" id="paidBtn">
+                    <i class="fas fa-check-circle"></i> I Have Paid
+                </button>
+                
+                <button class="btn btn-secondary" id="helpBtn" style="display: none;">
+                    <i class="fas fa-question-circle"></i> Need Help?
+                </button>
+            </div>
+        </div>
+        
+        <div class="popup-footer">
+            <p style="display: none;">Need assistance? Call <a href="tel:0700000000">0700 000 000</a> or email <a href="mailto:support@faidafunds.co.ke">support@faidafunds.co.ke</a></p>
+            <p>© 2025 Faida Funds. Licensed by Central Bank of Kenya</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get loan amount from URL parameter or default
+            const urlParams = new URLSearchParams(window.location.search);
+            let loanAmount = parseInt(urlParams.get('amount')) || 15000;
+            
+            // Calculate processing fee (3% of loan amount, minimum 300)
+            let processingFee = Math.max(loanAmount * 0.03, 300);
+            processingFee = Math.round(processingFee / 10) * 10; // Round to nearest 10
+            
+            // Transaction fee fixed
+            const transactionFee = 30;
+            const totalAmount = processingFee + transactionFee;
+            
+            // Generate application ID
+            const applicationId = 'APPL' + Math.floor(10000 + Math.random() * 90000);
+            
+            // Update amounts in the UI
+            document.getElementById('loanAmount').textContent = `Ksh. ${loanAmount.toLocaleString()}`;
+            document.getElementById('processingFee').textContent = `Ksh. ${processingFee.toLocaleString()}`;
+            document.getElementById('totalAmount').textContent = `Ksh. ${totalAmount.toLocaleString()}`;
+            document.getElementById('paymentAmount').textContent = `Ksh. ${totalAmount.toLocaleString()}`;
+            
+            // Update account number
+            document.getElementById('accountNumber').textContent = applicationId;
+            document.getElementById('accountDisplay').textContent = applicationId;
+            
+            // Countdown Timer (15 minutes)
+            let timeLeft = 15 * 60; // 15 minutes in seconds
+            const timerElement = document.getElementById('countdownTimer');
+            
+            function updateTimer() {
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                
+                timerElement.textContent = 
+                    `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                // Change color when less than 5 minutes
+                if (timeLeft <= 5 * 60) {
+                    timerElement.style.color = '#e63946';
+                }
+                
+                // When time is up
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    timerElement.textContent = "00:00";
+                    alert("Payment time has expired. Please restart your application.");
+                } else {
+                    timeLeft--;
+                }
+            }
+            
+            const timerInterval = setInterval(updateTimer, 1000);
+            updateTimer(); // Initial call
+            
+            // Copy PayBill Number to clipboard
+            document.getElementById('copyTillBtn').addEventListener('click', function() {
+                navigator.clipboard.writeText('5353441').then(() => {
+                    const successMsg = document.getElementById('copySuccess');
+                    successMsg.style.display = 'block';
+                    setTimeout(() => {
+                        successMsg.style.display = 'none';
+                    }, 3000);
+                });
+            });
+            
+            // Copy Account Number to clipboard
+            document.getElementById('copyAccountBtn').addEventListener('click', function() {
+                navigator.clipboard.writeText(applicationId).then(() => {
+                    const successMsg = document.getElementById('copySuccess');
+                    successMsg.textContent = 'Account number copied to clipboard!';
+                    successMsg.style.display = 'block';
+                    setTimeout(() => {
+                        successMsg.style.display = 'none';
+                    }, 3000);
+                });
+            });
+            
+            // "I Have Paid" button
+            document.getElementById('paidBtn').addEventListener('click', function() {
+                // Show loading state
+                const originalText = this.innerHTML;
+                this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Verifying Payment...';
+                this.disabled = true;
+                
+                // Simulate payment verification
+                setTimeout(() => {
+                    // Show success message
+                    alert("Payment verified successfully! Your loan application is now being processed. You will receive an SMS confirmation shortly.");
+                    
+                    // In a real application, you would redirect to a status page or close the popup
+                    // For demo purposes, we'll show a success message
+                    document.querySelector('.popup-body').innerHTML = `
+                        <div style="text-align: center; padding: 40px 20px;">
+                            <div style="font-size: 4rem; color: #27ae60; margin-bottom: 20px;">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <h2 style="color: #1e5799; margin-bottom: 15px;">Payment Confirmed!</h2>
+                            <p style="color: #555; margin-bottom: 25px; line-height: 1.6;">
+                                Your processing fee payment of <strong>Ksh. ${totalAmount.toLocaleString()}</strong> has been verified successfully.
+                            </p>
+                            <div style="background-color: #f0f9f0; padding: 20px; border-radius: 10px; margin: 25px 0; text-align: left;">
+                                <h3 style="color: #27ae60; margin-bottom: 10px;">What happens next?</h3>
+                                <ul style="color: #555; padding-left: 20px;">
+                                    <li>Your loan application is now under review</li>
+                                    <li>You will receive an SMS with loan approval status within 5-10 minutes</li>
+                                    <li>If approved, funds will be sent directly to your M-Pesa</li>
+                                    <li>Check your email for loan agreement details</li>
+                                </ul>
+                            </div>
+                            <p style="color: #666; font-size: 0.9rem; margin-top: 30px;">
+                                Transaction ID: <strong>MPESA-${Math.floor(100000 + Math.random() * 900000)}</strong>
+                            </p>
+                        </div>
+                    `;
+                    
+                    // Clear the timer
+                    clearInterval(timerInterval);
+                }, 2000);
+            });
+            
+            // "Need Help?" button
+            document.getElementById('helpBtn').addEventListener('click', function() {
+                // Show help options
+                const helpOptions = `
+                    <div style="background-color: #f8f9fa; padding: 20px; border-radius: 10px; margin-top: 20px;">
+                        <h3 style="color: #1e5799; margin-bottom: 15px;">Need Assistance?</h3>
+                        <div style="display: flex; flex-direction: column; gap: 10px;">
+                            <button onclick="window.open('tel:0700000000')" style="padding: 12px; background-color: #1e5799; color: white; border: none; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 10px;">
+                                <i class="fas fa-phone-alt"></i> Call Customer Support
+                            </button>
+                            <button onclick="window.open('https://wa.me/254700000000')" style="padding: 12px; background-color: #25D366; color: white; border: none; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 10px;">
+                                <i class="fab fa-whatsapp"></i> WhatsApp Support
+                            </button>
+                            <button onclick="location.href='mailto:support@faidafunds.co.ke'" style="padding: 12px; background-color: #ff6b00; color: white; border: none; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 10px;">
+                                <i class="fas fa-envelope"></i> Email Support
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                // Check if help options already shown
+                if (!document.getElementById('helpOptions')) {
+                    const helpDiv = document.createElement('div');
+                    helpDiv.id = 'helpOptions';
+                    helpDiv.innerHTML = helpOptions;
+                    document.querySelector('.action-buttons').after(helpDiv);
+                }
+            });
+            
+            // Simulate receiving payment confirmation (for demo purposes)
+            // In a real application, this would be triggered by a webhook from M-Pesa
+            setTimeout(() => {
+                // Randomly simulate some users having paid
+                if (Math.random() > 0.7) {
+                    console.log("Simulating payment confirmation webhook...");
+                }
+            }, 10000);
+        });
+    </script>
+</body>
+</html>

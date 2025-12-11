@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faida Funds | Fast M-Pesa Loans</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Section */
+        header {
+            background: linear-gradient(135deg, #1e5799 0%, #207cca 100%);
+            color: white;
+            padding: 80px 0 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.1;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .header-subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .apply-btn {
+            display: inline-block;
+            background-color: #ff6b00;
+            color: white;
+            padding: 16px 40px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 0, 0.3);
+            margin-top: 10px;
+        }
+        
+        .apply-btn:hover {
+            background-color: #ff8500;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 107, 0, 0.4);
+        }
+        
+        /* Loan Range Section */
+        .loan-range {
+            background-color: white;
+            padding: 50px 0;
+            text-align: center;
+            margin-top: -20px;
+            border-radius: 20px 20px 0 0;
+            box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.05);
+        }
+        
+        .loan-range h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: #1e5799;
+        }
+        
+        .loan-range p {
+            font-size: 1.1rem;
+            color: #555;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+        
+        .loan-amount {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #ff6b00;
+            margin-top: 10px;
+        }
+        
+        /* Why Choose Section */
+        .why-choose {
+            padding: 70px 0;
+            background-color: #f0f7ff;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 50px;
+            color: #1e5799;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .feature {
+            background-color: white;
+            padding: 30px 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .feature:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: #1e5799;
+            margin-bottom: 20px;
+        }
+        
+        .feature h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .feature p {
+            color: #666;
+            font-size: 1rem;
+        }
+        
+        .no-guarantor {
+            text-align: center;
+            background-color: #1e5799;
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .no-guarantor h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        
+        /* Trusted & Secure Section */
+        .trusted-secure {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .trust-badges {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+        
+        .badge {
+            text-align: center;
+            padding: 25px 15px;
+            border-radius: 10px;
+            background-color: #f8f9fa;
+            border: 1px solid #eaeaea;
+        }
+        
+        .badge-icon {
+            font-size: 2.2rem;
+            color: #1e5799;
+            margin-bottom: 15px;
+        }
+        
+        .badge h4 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .trust-stats {
+            text-align: center;
+            margin-top: 50px;
+            padding: 30px;
+            background: linear-gradient(135deg, #1e5799 0%, #207cca 100%);
+            color: white;
+            border-radius: 15px;
+        }
+        
+        .trust-stats h3 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #1a1a1a;
+            color: #aaa;
+            padding: 40px 0;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .copyright {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #777;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 2.4rem;
+            }
+            
+            .header-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            header {
+                padding: 60px 0 40px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .header-subtitle {
+                font-size: 1.1rem;
+                padding: 0 15px;
+            }
+            
+            .apply-btn {
+                padding: 14px 35px;
+                font-size: 1.1rem;
+            }
+            
+            .loan-range h2 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+            
+            .trust-badges {
+                grid-template-columns: 1fr;
+                max-width: 300px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            header {
+                padding: 50px 0 30px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .header-subtitle {
+                font-size: 1rem;
+            }
+            
+            .apply-btn {
+                padding: 12px 30px;
+                font-size: 1rem;
+            }
+            
+            .loan-range, .why-choose, .trusted-secure {
+                padding: 40px 0;
+            }
+            
+            .loan-range h2 {
+                font-size: 1.6rem;
+            }
+            
+            .loan-amount {
+                font-size: 1.5rem;
+            }
+            
+            .section-title {
+                font-size: 1.6rem;
+                margin-bottom: 30px;
+            }
+            
+            .no-guarantor h3 {
+                font-size: 1.5rem;
+            }
+            
+            .trust-stats h3 {
+                font-size: 1.6rem;
+            }
+        }
+        
+        /* Animation for elements */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        
+        .delay-1 {
+            animation-delay: 0.2s;
+        }
+        
+        .delay-2 {
+            animation-delay: 0.4s;
+        }
+        
+        .delay-3 {
+            animation-delay: 0.6s;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="header-bg"></div>
+        <div class="container header-content">
+            <h1 class="animate">Instant M-Pesa Loans</h1>
+            <p class="header-subtitle animate delay-1">Get funds directly to your M-Pesa in minutes. Simple, fast, and secure when you need it most.</p>
+            <a href="application.html" class="apply-btn animate delay-2">Apply Now →</a>
+        </div>
+    </header>
+
+    <!-- Loan Range Section -->
+    <section class="loan-range">
+        <div class="container">
+            <h2 class="animate">Borrow Ksh. 1,000 – 60,000</h2>
+            <p class="animate delay-1">New customers qualify for up to Ksh. 10,000 instantly.</p>
+            <div class="loan-amount animate delay-2">Ksh. 10,000</div>
+        </div>
+    </section>
+
+    <!-- Why Choose Section -->
+    <section class="why-choose" id="why-choose">
+        <div class="container">
+            <h2 class="section-title animate">Why Choose Faida Funds?</h2>
+            <p class="section-subtitle animate delay-1" style="text-align: center; max-width: 700px; margin: 0 auto 50px; font-size: 1.2rem; color: #555;">We make borrowing simple, fast, and secure</p>
+            
+            <div class="features-grid">
+                <div class="feature animate delay-1">
+                    <div class="feature-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>5-Minute Approval</h3>
+                    <p>Get your loan approved in just 5 minutes with our automated system.</p>
+                </div>
+                
+                <div class="feature animate delay-2">
+                    <div class="feature-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h3>No Paperwork</h3>
+                    <p>Zero paperwork required. Apply and get funds with just a few taps.</p>
+                </div>
+                
+                <div class="feature animate delay-3">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Bank-Level Security</h3>
+                    <p>Your data is protected with industry-leading encryption technology.</p>
+                </div>
+            </div>
+            
+            <div class="no-guarantor animate">
+                <h3>No Guarantors Required</h3>
+                <p>Get a loan without needing a guarantor. Our process is simple and straightforward.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trusted & Secure Section -->
+    <section class="trusted-secure">
+        <div class="container">
+            <h2 class="section-title animate">Trusted & Secure</h2>
+            <p class="section-subtitle animate delay-1" style="text-align: center; max-width: 700px; margin: 0 auto 50px; font-size: 1.2rem; color: #555;">Your security and trust are our top priorities</p>
+            
+            <div class="trust-badges">
+                <div class="badge animate delay-1">
+                    <div class="badge-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <h4>SSL Secured</h4>
+                    <p>256-bit encryption for all transactions</p>
+                </div>
+                
+                <div class="badge animate delay-2">
+                    <div class="badge-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h4>CBK Licensed</h4>
+                    <p>Fully licensed by Central Bank of Kenya</p>
+                </div>
+                
+                <div class="badge animate delay-3">
+                    <div class="badge-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h4>Verified Service</h4>
+                    <p>Authenticated and verified lending platform</p>
+                </div>
+            </div>
+            
+            <div class="trust-stats animate">
+                <h3>Trusted by over 60,000 Kenyans nationwide</h3>
+                <p>Join thousands of satisfied customers who have transformed their financial lives with Faida Funds</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="logo" style="font-size: 1.8rem; font-weight: 700; color: #fff; margin-bottom: 20px;">Faida Funds</div>
+                <p style="margin-bottom: 20px;">Fast, secure and convenient loans directly to your M-Pesa account.</p>
+                <a href="application.html" class="apply-btn" style="font-size: 1rem; padding: 12px 30px; margin-bottom: 20px;">Apply for Loan Now</a>
+                <div class="copyright">© 2025 Faida Funds. All rights reserved.</div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Add animation to elements when they come into view
+        document.addEventListener('DOMContentLoaded', function() {
+            const animatedElements = document.querySelectorAll('.animate');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+            
+            animatedElements.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                observer.observe(el);
+            });
+            
+            // Simulate loan amount animation
+            const loanAmount = document.querySelector('.loan-amount');
+            let amount = 0;
+            const targetAmount = 10000;
+            const increment = targetAmount / 50;
+            
+            const animateLoanAmount = () => {
+                if (amount < targetAmount) {
+                    amount += increment;
+                    loanAmount.textContent = `Ksh. ${Math.floor(amount).toLocaleString()}`;
+                    setTimeout(animateLoanAmount, 30);
+                } else {
+                    loanAmount.textContent = `Ksh. ${targetAmount.toLocaleString()}`;
+                }
+            };
+            
+            // Start animation when loan amount is in view
+            const loanObserver = new IntersectionObserver((entries) => {
+                if (entries[0].isIntersecting) {
+                    animateLoanAmount();
+                    loanObserver.unobserve(loanAmount);
+                }
+            });
+            
+            loanObserver.observe(loanAmount);
+            
+            // Apply button smooth scroll
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#apply') {
+                        // Scroll to why choose section for demo
+                        document.querySelector('#why-choose').scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
